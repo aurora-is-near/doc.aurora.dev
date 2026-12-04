@@ -264,6 +264,7 @@ const sidebars = {
           'dev-tools/indexers/covalent',
           'dev-tools/indexers/flair',
           'dev-tools/indexers/the-graph',
+          'dev-tools/indexers/coinstats',
         ]
       },
       {
