@@ -1,11 +1,12 @@
 ---
 title: CoinStats
 ---
-[CoinStats API](https://coinstats.app/api?utm_source=aurora&utm_medium=ecosystem_listing) is a REST API for crypto wallet and market data. It returns wallet balances on 120+ blockchains, including Aurora, and prices and market data aggregated from 200+ exchanges.
+[CoinStats API](https://coinstats.app/api?utm_source=aurora&utm_medium=ecosystem_listing) is a REST API for crypto wallet and market data. It returns wallet balances and DeFi positions on 120+ blockchains, including Aurora, and prices and market data aggregated from 200+ exchanges.
 
 **Use CoinStats if you need:**
 
 * Token balances with current prices for any Aurora address, without running a node or an indexer
+* DeFi positions (staking, liquidity pools, and yield farming) for the same address
 * The same wallet call for Aurora and other EVM and non-EVM networks
 * Coin prices, market caps, and price charts from the same API
 
@@ -19,6 +20,17 @@ curl -H "X-API-KEY: YOUR_API_KEY" \
 ```
 
 Each token in the response includes its name, symbol, amount, and price, and the native ETH balance is included.
+
+## Get DeFi positions
+
+Request the wallet's DeFi positions with the same address and connection ID:
+
+```shell
+curl -H "X-API-KEY: YOUR_API_KEY" \
+  "https://api.coinstats.app/v1/wallet/defi?address=YOUR_WALLET_ADDRESS&connectionId=aurora-wallet"
+```
+
+The response covers staking, liquidity pool, and yield farming positions. See the [DeFi endpoint reference](https://coinstats.app/api-docs/openapi/get-wallet-defi) for the response fields.
 
 ## Get started
 
