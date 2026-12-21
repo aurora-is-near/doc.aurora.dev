@@ -4,6 +4,9 @@ const dotenv = require('dotenv')
 
 dotenv.config();
 
+// Environment variables that may be inlined into the browser bundle.
+const CLIENT_ENV_ALLOWLIST = ['NODE_ENV'];
+
 module.exports = function (context, options) {
   return {
     name: 'custom-docusaurus-webpack-config-plugin',
@@ -23,8 +26,17 @@ module.exports = function (context, options) {
           /*new webpack.DefinePlugin({
             "process.versions.node": JSON.stringify(process.versions.node || "0.0.0"),
           }),*/
+          // Only expose an explicit allowlist of build-time variables to the
+          // client bundle. Never inline the whole process.env: anything listed
+          // here becomes public JavaScript.
           new webpack.DefinePlugin({
-            'process.env': JSON.stringify(process.env),
+            'process.env': JSON.stringify(
+              Object.fromEntries(
+                CLIENT_ENV_ALLOWLIST
+                  .filter((key) => process.env[key] !== undefined)
+                  .map((key) => [key, process.env[key]]),
+              ),
+            ),
           }),
           new NodePolyfillPlugin(),
         ],
